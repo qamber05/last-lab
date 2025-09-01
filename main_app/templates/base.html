@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>cities</title></head>
+  <body>
+    <hr>
+    <nav>
+      <a href="{% url 'city-list' %}">cities</a>
+      <a href="{% url 'city-create' %}">New cities</a>
+      <a href="{% url 'experience-list' %}">experience</a>
+      <a href="{% url 'experience-create' %}">New experience</a>
+    </nav>
+
+    {% block content %}{% endblock %}
+  </body>
+</html>

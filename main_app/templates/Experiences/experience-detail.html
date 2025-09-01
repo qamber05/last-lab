@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+    {% block content %}
+
+        <h1>experience Details</h1>
+
+    <p>city: {{experience.city.name}}</p>
+    <p>category: {{experience.category}}</p>
+    <p>cost: {{experience.cost}}</p>
+    <p>details: {{experience.details}}</p>
+        <a href="{% url 'experience-update' experience.id %}">Edit</a>
+        <form action="{% url 'experience-delete' experience.id%}" method='post'>
+            {% csrf_token %}
+            <button>Delete</button>
+        </form> 
+    {% endblock  %}
