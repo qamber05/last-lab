@@ -1,12 +1,12 @@
 from django import forms
-from .models import City,Experience
+from .models import Car,detail
 
-class CitiesForm(forms.ModelForm):
+class CarForm(forms.ModelForm):
     class Meta:
-        model = City
-        fields = ["name", "is_expensive"]
+        model = Car
+        fields = ["name"]
         
-class ExperienceForm(forms.ModelForm):
+class detailForm(forms.ModelForm):
     class Meta:
-        model = Experience
-        fields = ["city", "category","cost","details"]
+        model = detail
+        fields = ["car","year","model","color","tinted"]

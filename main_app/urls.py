@@ -2,18 +2,18 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-   path('cities/', views.cityListView.as_view(),name='city-list'),
-   path('cities/new', views.cityCreate.as_view(),name='city-create'),
-   path('cities/<int:city_id>/', views.cityDetails.as_view(),name='city-detail'),
-   path('cities/<int:city_id>/delete', views.cityDelete.as_view(),name='city-delete'),
-   path('cities/<int:city_id>/edit', views.cityUpdate.as_view(),name='city-update'),
-#    experience:
-   path('experiences/', views.experienceListView.as_view(),name='experience-list'),
-   path('experiences/new', views.experienceCreate.as_view(),name='experience-create'),
-   path('experiences/<int:experience_id>/', views.experienceDetails.as_view(),name='experience-detail'),
-   path('experiences/<int:experience_id>/delete', views.experienceDelete.as_view(),name='experience-delete'),
-   path('experiences/<int:experience_id>/edit', views.experienceUpdate.as_view(),name='experience-update'),
+   path('car/', views.carListView.as_view(),name='car-list'),
+   path('car/new', views.carCreate.as_view(),name='car-create'),
+   path('car/<int:car_id>/', views.carDetails.as_view(),name='car-detail'),
+   path('car/<int:car_id>/delete', views.carDelete.as_view(),name='car-delete'),
+   path('car/<int:car_id>/edit', views.carUpdate.as_view(),name='car-update'),
+   # detail:
+   path('details/', views.detailListView.as_view(),name='detail-list'),
+   path('details/new', views.detailCreate.as_view(),name='detail-create'),
+   path('details/<int:detail_id>/', views.detailDetails.as_view(),name='detail-detail'),
+   path('details/<int:detail_id>/delete', views.detailDelete.as_view(),name='detail-delete'),
+   path('details/<int:detail_id>/edit', views.detailUpdate.as_view(),name='detail-update'),
    
-    path("auth/signup",views.SignUpView.as_view(), name="signup"),
+   #  path("auth/signup",views.SignUpView.as_view(), name="signup"),
    
 ]

@@ -1,8 +1,8 @@
 from django.shortcuts import render
 from django.urls import reverse_lazy, reverse
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
-from .models import City,Experience
-from .forms import CitiesForm, ExperienceForm
+from .models import Car,detail
+from .forms import CarForm, detailForm
 from django.contrib.auth.forms import UserCreationForm
 from django.urls import reverse_lazy
 from django.views.generic import FormView
@@ -17,69 +17,63 @@ class SignUpView(CreateView):
 
 # Create your views here.
 
-class cityListView(ListView):
-    model = City
-    template_name = "Cities/city-list.html"
-    context_object_name = "cities"
+class carListView(ListView):
+    model = Car
+    template_name = "Cars/car-list.html"
+    context_object_name = "cars"
 
-class cityCreate(CreateView):
-    model=City
-    form_class=CitiesForm
-    template_name="Cities/city-form.html"
-    success_url="/cities/"
+class carCreate(CreateView):
+    model=Car
+    form_class=CarForm
+    template_name="Cars/car-form.html"
+    success_url="/car/"
 
 
-class cityDetails(DeleteView):
-    model = City
-    template_name = "Cities/city-detail.html"
-    context_object_name = "city"
-    pk_url_kwarg='city_id'
+class carDetails(DeleteView):
+    model = Car
+    template_name = "Cars/car-detail.html"
+    context_object_name = "car"
+    pk_url_kwarg='car_id'
     
-    def get_context_data(self, **kwargs):
-        ctx = super().get_context_data(**kwargs)
-        experiences = Experience.objects.filter(city=self.object)
-        ctx['experiences'] = experiences
-        return ctx
+class carDelete(DeleteView):
+    model=Car
+    success_url="/car/"
+    pk_url_kwarg='car_id'
     
-class cityDelete(DeleteView):
-    model=City
-    success_url="/cities/"
-    pk_url_kwarg='city_id'
-    
-class cityUpdate(UpdateView):
-    model=City
-    form_class=CitiesForm
-    template_name="Cities/city-form.html"
-    success_url="/cities/"
-    pk_url_kwarg='city_id'
+class carUpdate(UpdateView):
+    model=Car
+    form_class=CarForm
+    template_name="Cars/car-form.html"
+    success_url="/car/"
+    pk_url_kwarg='car_id'
 
-# Experience:
-class experienceListView(ListView):
-    model = Experience
-    template_name = "Experiences/experince-list.html"
-    context_object_name = "experiences"
+# detail:
+class detailListView(ListView):
+    model = detail
+    template_name = "details/detail-list.html"
+    context_object_name = "details"
 
-class experienceCreate(CreateView):
-    model=Experience
-    form_class=ExperienceForm
-    template_name="Experiences/experience-form.html"
-    success_url="/experiences/"
+class detailCreate(CreateView):
+    model=detail
+    form_class=detailForm
+    template_name="details/detail-form.html"
+    success_url="/details/"
 
 
-class experienceDetails(DeleteView):
-    model = Experience
-    template_name = "Experiences/experience-detail.html"
-    context_object_name = "experience"
-    pk_url_kwarg='experience_id'
+class detailDetails(DeleteView):
+    model = detail
+    template_name = "details/detail-detail.html"
+    context_object_name = "detail"
+    pk_url_kwarg='detail_id'
     
-class experienceDelete(DeleteView):
-    model=Experience
-    success_url="/experiences/"
-    pk_url_kwarg='experience_id'
+class detailDelete(DeleteView):
+    model=detail
+    success_url="/details/"
+    pk_url_kwarg='detail_id'
     
-class experienceUpdate(UpdateView):
-    model=Experience
-    form_class=ExperienceForm
-    template_name="Experiences/experience-form.html"
-    success_url="/experiences/"
-    pk_url_kwarg='experience_id'
+class detailUpdate(UpdateView):
+    model=detail
+    form_class=detailForm
+    template_name="details/detail-form.html"
+    success_url="/details/"
+    pk_url_kwarg='detail_id'

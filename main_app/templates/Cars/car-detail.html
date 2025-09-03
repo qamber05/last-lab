@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+    {% block content %}
+
+        <h1>car Details</h1>
+
+        <h2>name: {{car.name}}</h2>
+
+        <a href="{% url 'car-update' car.id %}">Edit</a>
+        <form action="{% url 'car-delete' car.id%}" method='post'>
+            {% csrf_token %}
+            <button>Delete car</button>
+        </form>  
+
+
+    {% endblock  %}

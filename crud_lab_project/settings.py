@@ -76,9 +76,9 @@ WSGI_APPLICATION = 'crud_lab_project.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'travel',  # Name of your PostgreSQL database
+        'NAME': 'cars',  # Name of your PostgreSQL database
         'USER': 'postgres',
-        'PASSWORD': 'Maryam213',
+        'PASSWORD': 'jamal',
         'HOST': 'localhost',  
         'PORT': '5432',
     }

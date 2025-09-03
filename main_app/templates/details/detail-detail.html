@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+    {% block content %}
+
+        <h1>detail Details</h1>
+
+    <p>car: {{detail.car.name}}</p>
+    <p>year: {{detail.year}}</p>
+    <p>model: {{detail.model}}</p>
+    <p>color: {{detail.color}}</p>
+    <p>tinted: {{detail.tinted}}</p>
+
+        <a href="{% url 'detail-update' detail.id %}">Edit</a>
+        <form action="{% url 'detail-delete' detail.id%}" method='post'>
+            {% csrf_token %}
+            <button>Delete</button>
+        </form> 
+    {% endblock  %}

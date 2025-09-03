@@ -1,13 +1,13 @@
 <!doctype html>
 <html>
-  <head><meta charset="utf-8"><title>cities</title></head>
+  <head><meta charset="utf-8"><title>car</title></head>
   <body>
     <hr>
     <nav>
-      <a href="{% url 'city-list' %}">cities</a>
-      <a href="{% url 'city-create' %}">New cities</a>
-      <a href="{% url 'experience-list' %}">experience</a>
-      <a href="{% url 'experience-create' %}">New experience</a>
+      <a href="{% url 'car-list' %}">car</a>
+       <a href="{% url 'car-create' %}">New car</a>
+       <a href="{% url 'detail-list' %}">details</a>
+      <a href="{% url 'detail-create' %}">New detail</a> 
     </nav>
 
     {% block content %}{% endblock %}
